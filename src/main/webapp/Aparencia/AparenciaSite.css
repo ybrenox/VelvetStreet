@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #dad8d8;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #111;
+    padding: 10px 30px;
+    position: relative;
+}
+
+/* LOGO */
+.logo img {
+    width: 180px;
+}
+
+/* MENU */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-links li a:hover {
+    color: rgb(154, 2, 6);
+}
+
+/* SEARCH */
+.search-box {
+    display: flex;
+    align-items: center;
+    border: 2px solid rgb(154, 2, 6);
+    border-radius: 25px;
+    padding: 5px 10px;
+    background: transparent;
+    transition: 0.3s;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    background: transparent;
+    color: white;
+    width: 120px;
+}
+
+/* DROPDOWN */
+.dropdown {
+    position: relative;
+}
+
+/* botão cadastro */
+.dropbtn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+
+/* seta animada */
+.arrow {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+/* rotação da seta quando abre */
+.dropdown.active .arrow {
+    transform: rotate(180deg);
+}
+
+/* CAIXA DROPDOWN */
+.dropdown-content {
+    position: absolute;
+    top: 120%;
+    left: 0;
+    background-color: #111;
+    min-width: 220px;
+    border-radius: 10px;
+    overflow: hidden;
+
+    max-height: 0;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+
+    box-shadow: 0px 10px 20px rgba(0,0,0,0.3);
+    z-index: 999;
+}
+
+/* abrir dropdown */
+.dropdown.active .dropdown-content {
+    max-height: 500px;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* itens */
+.dropdown-content li {
+    list-style: none;
+}
+
+.dropdown-content li a {
+    display: block;
+    padding: 12px 15px;
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.dropdown-content li a:hover {
+    background-color: rgb(154, 2, 6);
+}
+
+/* RESPONSIVO */
+@media (max-width: 768px) {
+    .nav-links {
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        right: 0;
+        background: #111;
+        width: 220px;
+        display: none;
+        padding: 10px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+}
