@@ -25,7 +25,7 @@ import java.util.List;
  */
 public class MarcaDao extends GenericoDAO {
     public void salvar (Marca objMarca){
-        String sql = "INSERT INTO Marca(nomeMarca) VALUES(?)";
+        String sql = "INSERT INTO marca(nomeMarca) VALUES(?)";
         save(sql, objMarca.getNomeMarca());
     }
     public void alterar(Marca objMarca){
