@@ -7,4 +7,4 @@ RUN mvn clean package -DskipTests
 
 FROM ghcr.io/eclipse-ee4j/glassfish:7.0.16
 
-COPY --from=build /app/target/VelvetStreet-1.0-SNAPSHOT.war /opt/glassfish7/glassfish/domains/domain1/autodeploy/ROOT.war
+COPY --from=build /app/target/VelvetStreet-1.0-SNAPSHOT.war /deploy/ROOT.war
