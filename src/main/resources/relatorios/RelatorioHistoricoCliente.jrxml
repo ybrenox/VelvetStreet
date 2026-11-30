@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Criado para Jaspersoft Studio / JasperReports 7.0.8 -->
+<jasperReport name="RelatorioHistoricoCliente" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="24" bottomMargin="24" uuid="87b4c311-ee7f-4bca-8dd0-cf61643558db">
+    <property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+    <query language="sql"><![CDATA[]]></query>
+	<field name="cliente" class="java.lang.String"/>
+	<field name="codigo" class="java.lang.Integer"/>
+	<field name="data" class="java.lang.String"/>
+	<field name="funcionario" class="java.lang.String"/>
+	<field name="pagamento" class="java.lang.String"/>
+	<field name="total" class="java.lang.Double"/>
+    <variable name="totalGeral" class="java.lang.Double" calculation="Sum"><expression><![CDATA[$F{total} == null ? 0.0 : $F{total}]]></expression></variable>
+    <title height="74" splitType="Stretch">
+        <element kind="staticText" uuid="a186557a-dd42-4e9f-9623-4fa39aad1df8" x="0" y="8" width="555" height="34" forecolor="#7B1938" fontSize="17.0" bold="true" hTextAlign="Center" vTextAlign="Middle"><text><![CDATA[HISTÓRICO DE VENDAS POR CLIENTE]]></text></element>
+        <element kind="staticText" uuid="3bfcf886-df64-402e-afd8-47407a7744c8" x="0" y="45" width="555" height="18" forecolor="#666666" fontSize="9.0" hTextAlign="Center"><text><![CDATA[Histórico de vendas realizadas para cada cliente.]]></text></element>
+    </title>
+    <pageHeader height="12" splitType="Stretch"/>
+    <columnHeader height="38" splitType="Stretch">
+		<element kind="staticText" uuid="b6ae60ac-20f8-41f7-b6c1-ddb0260b5d72" x="0" y="8" width="55" height="24" backcolor="#7B1938" forecolor="#FFFFFF" mode="Opaque" fontSize="9.0" bold="true" hTextAlign="Center" vTextAlign="Middle"><text><![CDATA[Cliente]]></text></element>
+		<element kind="staticText" uuid="da58da66-0d3d-492f-823b-59aeaff45f19" x="55" y="8" width="70" height="24" backcolor="#7B1938" forecolor="#FFFFFF" mode="Opaque" fontSize="9.0" bold="true" hTextAlign="Center" vTextAlign="Middle"><text><![CDATA[Código]]></text></element>
+		<element kind="staticText" uuid="7fdee96f-ef62-4166-a048-5d43d02c3deb" x="125" y="8" width="105" height="24" backcolor="#7B1938" forecolor="#FFFFFF" mode="Opaque" fontSize="9.0" bold="true" hTextAlign="Center" vTextAlign="Middle"><text><![CDATA[Data]]></text></element>
+		<element kind="staticText" uuid="902429d6-e917-4ebb-9a2e-90b93e782f77" x="230" y="8" width="105" height="24" backcolor="#7B1938" forecolor="#FFFFFF" mode="Opaque" fontSize="9.0" bold="true" hTextAlign="Center" vTextAlign="Middle"><text><![CDATA[Funcionário]]></text></element>
+		<element kind="staticText" uuid="47f5830a-c069-434d-9629-e05e11752e26" x="335" y="8" width="105" height="24" backcolor="#7B1938" forecolor="#FFFFFF" mode="Opaque" fontSize="9.0" bold="true" hTextAlign="Center" vTextAlign="Middle"><text><![CDATA[Pagamento]]></text></element>
+		<element kind="staticText" uuid="53b54f26-b103-4c40-abb9-10272c82e1c9" x="440" y="8" width="115" height="24" backcolor="#7B1938" forecolor="#FFFFFF" mode="Opaque" fontSize="9.0" bold="true" hTextAlign="Center" vTextAlign="Middle"><text><![CDATA[Total]]></text></element>
+    </columnHeader>
+    <detail>
+        <band height="32" splitType="Stretch">
+			<element kind="textField" uuid="9c11df12-63c1-4852-9a53-1c888bbe1a57" x="0" y="4" width="55" height="24" fontSize="8.5" hTextAlign="Left" vTextAlign="Middle" textAdjust="StretchHeight"><expression><![CDATA[$F{cliente}]]></expression></element>
+			<element kind="textField" uuid="72243910-76e9-415c-b3e2-c6d987682537" x="55" y="4" width="70" height="24" fontSize="8.5" hTextAlign="Right" vTextAlign="Middle" textAdjust="StretchHeight"><expression><![CDATA[$F{codigo}]]></expression></element>
+			<element kind="textField" uuid="9b4e75b7-f8d4-4df4-924f-5e3ad5bc4c2b" x="125" y="4" width="105" height="24" fontSize="8.5" hTextAlign="Left" vTextAlign="Middle" textAdjust="StretchHeight"><expression><![CDATA[$F{data}]]></expression></element>
+			<element kind="textField" uuid="fbeefe5a-5662-4cef-a834-3c14bbfd39db" x="230" y="4" width="105" height="24" fontSize="8.5" hTextAlign="Left" vTextAlign="Middle" textAdjust="StretchHeight"><expression><![CDATA[$F{funcionario}]]></expression></element>
+			<element kind="textField" uuid="6963b985-0b91-4f19-a166-0c366ea41e83" x="335" y="4" width="105" height="24" fontSize="8.5" hTextAlign="Left" vTextAlign="Middle" textAdjust="StretchHeight"><expression><![CDATA[$F{pagamento}]]></expression></element>
+			<element kind="textField" uuid="7910a3ec-8e7a-4e30-a93d-cdd5da647483" x="440" y="4" width="115" height="24" fontSize="8.5" hTextAlign="Right" vTextAlign="Middle" textAdjust="StretchHeight"><expression><![CDATA[$F{total}]]></expression></element>
+            <element kind="line" uuid="2f3609b3-903c-4611-be31-63b3e7d1bfbe" x="0" y="30" width="555" height="1" forecolor="#D9C5CC"/>
+        </band>
+    </detail>
+    <columnFooter height="10" splitType="Stretch"/>
+    <pageFooter height="25" splitType="Stretch">
+        <element kind="textField" uuid="2c979931-ddfa-47a0-b307-1cf30f4f57b0" x="390" y="3" width="165" height="18" fontSize="8.0" forecolor="#666666" hTextAlign="Right"><expression><![CDATA["Página " + $V{PAGE_NUMBER}]]></expression></element>
+    </pageFooter>
+    <summary height="48" splitType="Stretch">
+        <element kind="staticText" uuid="4443fedc-209c-48f7-ab89-fd1c45182685" x="285" y="8" width="155" height="24" forecolor="#7B1938" fontSize="10.0" bold="true" hTextAlign="Right" vTextAlign="Middle"><text><![CDATA[TOTAL GERAL:]]></text></element>
+        <element kind="textField" uuid="0b769f1a-0fcb-4e20-a1ab-f6d1562b6277" x="445" y="8" width="110" height="24" forecolor="#7B1938" fontSize="10.0" bold="true" pattern="R$ #,##0.00" hTextAlign="Right" vTextAlign="Middle"><expression><![CDATA[$V{totalGeral}]]></expression></element>
+    </summary>
+</jasperReport>

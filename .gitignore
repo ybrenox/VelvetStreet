@@ -1,0 +1,20 @@
+# Arquivos gerados pelo NetBeans e Maven
+target/
+build/
+dist/
+
+# Configurações locais do NetBeans
+nbprivate/
+*.log
+
+# Arquivos temporários
+*.class
+*.tmp
+*.bak
+
+# Configurações locais e segredos
+.env
+.env.*
+
+nb-configuration.xml
+nbactions.xml

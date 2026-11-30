@@ -1,0 +1,594 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css to edit this template
+*/
+/* 
+    Created on : 18 de jun. de 2026, 08:36:10
+    Author     : breno
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: 'Poppins', sans-serif;
+    background-color: #dad8d8;
+}
+
+/* =========================
+   MENU
+========================= */
+
+.navbar{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #111;
+    padding: 5px 20px;
+    gap: 25px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.logo{
+    display: flex;
+    align-items: center;
+}
+
+.logo img{
+    width: 150px;
+    height: auto;
+}
+
+.nav-links{
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+.nav-links li{
+    padding: 10px;
+}
+
+.nav-links li a{
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-links li a:hover{
+    color: rgb(154, 2, 6);
+}
+
+/* =========================
+   BUSCA
+========================= */
+
+.search-box{
+    display: flex;
+    align-items: center;
+    border: 2px solid rgb(154, 2, 6);
+    border-radius: 100px;
+    padding: 6px 12px;
+    background-color: white;
+    transition: 0.3s;
+}
+
+.search-box:hover{
+    box-shadow: 0 0 10px rgba(154,2,6,.35);
+}
+.search-box i{
+    color: rgb(154, 2, 6);
+    font-size: 14px;
+    margin-right: 5px;
+}
+
+.search-box input{
+    width: 140px;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    border-radius: 1px;
+    font-size: 14px;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* =========================
+   TÍTULOS
+========================= */
+
+h1{
+    text-align: center;
+    margin-top: 30px;
+    margin-bottom: 20px;
+    color: #111;
+}
+
+h2{
+    text-align: center;
+    margin-top: 15px;
+    color: rgb(154, 2, 6);
+}
+
+/* =========================
+   FORMULÁRIOS
+========================= */
+
+form{
+    width: 80%;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+label{
+    display: block;
+    margin-top: 10px;
+    font-weight: 600;
+    color: #333;
+}
+
+form input[type="text"],
+form input[type="number"],
+form input[type="date"],
+form input[type="password"],
+form input[type="email"],
+form select{
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+}
+
+form input[type="text"]:focus,
+form input[type="number"]:focus,
+form input[type="date"]:focus,
+select:focus{
+    outline: none;
+    border-color: rgb(154, 2, 6);
+}
+
+/* =========================
+   BOTÕES
+========================= */
+
+input[type="submit"],
+button{
+    background-color: rgb(154, 2, 6);
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+input[type="submit"]:hover,
+button:hover{
+    background-color: #111;
+}
+
+/* =========================
+   TABELAS
+========================= */
+
+table{
+    width: 90%;
+    margin: 30px auto;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th{
+    background-color: #111;
+    color: white;
+    padding: 12px;
+}
+
+td{
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+tr:nth-child(even){
+    background-color: #f5f5f5;
+}
+
+tr:hover{
+    background-color: #ececec;
+}
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+
+@media (max-width: 768px){
+
+    .navbar{
+        flex-direction: column;
+    }
+
+    .nav-links{
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .search-box{
+        width: 100%;
+        max-width: 250px;
+    }
+
+    table{
+        font-size: 12px;
+    }
+}
+/* =========================
+   MENU CADASTRO (DROPDOWN)
+========================= */
+
+.nav-links li{
+    position: relative;
+}
+
+.submenu{
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #1f1f1f;
+    list-style: none;
+    min-width: 180px;
+
+    /* NOVO */
+    max-height: 180px; /* aproximadamente 3 ou 4 itens */
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.submenu li{
+    width: 100%;
+}
+
+.submenu li a{
+    display: block;
+    padding: 8px 15px;
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.submenu li a:hover{
+    background-color: rgb(154, 2, 6);
+    color: white;
+}
+#cadastroMenu i{
+    transition: transform 0.3s ease;
+}
+
+.dropdown.ativo #cadastroMenu i{
+    transform: rotate(180deg);
+}
+/* Barra de rolagem */
+
+.submenu::-webkit-scrollbar{
+    width: 8px;
+}
+
+.submenu::-webkit-scrollbar-track{
+    background: #111;
+}
+
+.submenu::-webkit-scrollbar-thumb{
+    background: rgb(154, 2, 6);
+    border-radius: 10px;
+}
+
+.submenu::-webkit-scrollbar-thumb:hover{
+    background: rgb(190, 10, 15);
+}
+/* =========================
+   AJUSTES DO MENU VELVETSTREET
+========================= */
+
+.nav-links > li > a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.nav-links > li > a > i:first-child {
+    color: #D94A70;
+    font-size: 14px;
+    transition: transform 0.2s ease;
+}
+
+.nav-links > li > a:hover > i:first-child {
+    transform: translateY(-2px);
+}
+
+.nav-links .seta-menu {
+    font-size: 10px;
+}
+
+.submenu .submenu-titulo {
+    padding: 10px 12px 7px;
+    color: #D94A70;
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    list-style: none;
+}
+
+.submenu .submenu-divisor {
+    height: 1px;
+    margin: 7px 5px;
+    background: #423238;
+    list-style: none;
+}
+
+.submenu li a {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+}
+
+.submenu li a i {
+    width: 16px;
+    color: #D94A70;
+    text-align: center;
+    transition: color 0.2s ease;
+}
+
+.submenu li a:hover i {
+    color: #FFFFFF;
+}
+
+.dropdown.ativo > #cadastroMenu {
+    color: #FFFFFF;
+    background-color: rgba(163, 13, 53, 0.20);
+}
+
+.dropdown.ativo .seta-menu {
+    transform: rotate(180deg);
+}
+
+.search-box input {
+    width: 155px;
+}
+
+@media (max-width: 768px) {
+    .nav-links > li > a {
+        justify-content: center;
+    }
+
+    .submenu li a {
+        justify-content: flex-start;
+    }
+
+    .submenu .submenu-titulo {
+        text-align: left;
+    }
+}
+/* =========================
+   AJUSTES FINAIS - VELVETSTREET
+========================= */
+
+/* Fonte original do projeto */
+.nav-links > li > a,
+.submenu li a,
+.search-box input {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Ícones em vinho */
+.nav-links > li > a > i:first-child,
+#cadastroMenu i,
+.submenu li a i,
+.search-box i {
+    color: #800020;
+}
+
+/* Hover dos links */
+.nav-links > li > a:hover {
+    color: #FFFFFF;
+    background-color: rgba(128, 0, 32, 0.28);
+}
+
+/* Detalhe inferior dos links */
+.nav-links > li > a::after {
+    background-color: #800020;
+}
+
+/* Cadastro selecionado */
+.dropdown.ativo > #cadastroMenu {
+    color: #FFFFFF;
+    background-color: rgba(128, 0, 32, 0.30);
+}
+
+/* Borda do dropdown */
+.submenu {
+    border-top-color: #800020;
+}
+
+/* Títulos do dropdown */
+.submenu .submenu-titulo {
+    color: #A52A46;
+}
+
+/* Hover dos itens do dropdown */
+.submenu li a:hover {
+    background-color: #800020;
+    color: #FFFFFF;
+}
+
+.submenu li a:hover i {
+    color: #FFFFFF;
+}
+
+/* Campo de busca */
+.search-box:hover,
+.search-box:focus-within {
+    border-color: #800020;
+}
+
+.search-box:focus-within {
+    box-shadow: 0 0 0 3px rgba(128, 0, 32, 0.18);
+}
+
+/* Barra de rolagem do submenu */
+.submenu::-webkit-scrollbar-thumb {
+    background-color: #800020;
+}
+
+.submenu::-webkit-scrollbar-thumb:hover {
+    background-color: #A52A46;
+}
+/* AUMENTAR O TAMANHO DO MENU VELVETSTREET */
+
+.navbar {
+    min-height: 85px;
+    padding: 15px 30px;
+}
+
+/* Aumentar os textos do menu */
+.nav-links > li > a {
+    font-size: 16px;
+    padding: 14px 16px;
+}
+
+/* Aumentar os ícones do menu */
+.nav-links > li > a i {
+    font-size: 17px;
+}
+
+/* Aumentar o tamanho das opções do submenu */
+.submenu li a {
+    font-size: 15px;
+    padding: 12px 16px;
+}
+
+/* Aumentar os títulos das categorias do submenu */
+.submenu .submenu-titulo {
+    font-size: 12px;
+}
+
+/* Aumentar o campo de busca */
+.search-box input {
+    font-size: 15px;
+    padding: 10px;
+}
+
+.search-box i {
+    font-size: 16px;
+}
+
+/* Aumentar um pouco a logo */
+.navbar .logo img {
+    max-height: 55px;
+    width: auto;
+}
+/* LOGO MAIOR */
+.navbar .logo img {
+    max-height: 75px;
+    width: auto;
+}
+
+/* CAMPO DE BUSCA MAIS FINO */
+.search-box {
+    padding: 4px 12px;
+    height: 36px;
+    box-sizing: border-box;
+}
+
+.search-box input {
+    font-size: 14px;
+    padding: 2px 5px;
+    height: 26px;
+    box-sizing: border-box;
+}
+
+.search-box i {
+    font-size: 14px;
+}
+/* PALETA DA LOGO VELVETSTREET */
+
+/* Ícones */
+.nav-links > li > a > i:first-child,
+#cadastroMenu i,
+.submenu li a i,
+.search-box i {
+    color: #B00008;
+}
+
+/* Detalhe inferior dos links */
+.nav-links > li > a::after {
+    background-color: #B00008;
+}
+
+/* Hover do menu */
+.nav-links > li > a:hover {
+    background-color: rgba(176, 0, 8, 0.22);
+}
+
+/* Cadastro selecionado */
+.dropdown.ativo > #cadastroMenu {
+    background-color: rgba(176, 0, 8, 0.25);
+}
+
+/* Borda superior do submenu */
+.submenu {
+    border-top-color: #B00008;
+}
+
+/* Títulos das categorias */
+.submenu .submenu-titulo {
+    color: #B00008;
+}
+
+/* Hover das opções */
+.submenu li a:hover {
+    background-color: #B00008;
+    color: #FFFFFF;
+}
+
+.submenu li a:hover i {
+    color: #FFFFFF;
+}
+
+/* Campo de busca */
+.search-box:hover,
+.search-box:focus-within {
+    border-color: #B00008;
+}
+
+.search-box:focus-within {
+    box-shadow: 0 0 0 3px rgba(176, 0, 8, 0.16);
+}
+
+/* Barra de rolagem */
+.submenu::-webkit-scrollbar-thumb {
+    background-color: #B00008;
+}
+
+.submenu::-webkit-scrollbar-thumb:hover {
+    background-color: #8F0006;
+}
